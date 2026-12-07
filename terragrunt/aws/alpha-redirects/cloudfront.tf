@@ -48,7 +48,7 @@ resource "aws_cloudfront_distribution" "alpha_redirect_en" {
   viewer_certificate {
     acm_certificate_arn      = aws_acm_certificate.website_alpha_en.arn
     ssl_support_method       = "sni-only"
-    minimum_protocol_version = "TLSv1.2_2021"
+    minimum_protocol_version = "TLSv1.3_2025"
   }
 
   depends_on = [aws_acm_certificate_validation.website_alpha_validation_en]
@@ -104,7 +104,7 @@ resource "aws_cloudfront_distribution" "alpha_redirect_fr" {
   viewer_certificate {
     acm_certificate_arn      = aws_acm_certificate.website_alpha_fr.arn
     ssl_support_method       = "sni-only"
-    minimum_protocol_version = "TLSv1.2_2021"
+    minimum_protocol_version = "TLSv1.3_2025"
   }
 
   depends_on = [aws_acm_certificate_validation.website_alpha_validation_fr]
