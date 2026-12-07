@@ -105,8 +105,7 @@ resource "aws_amplify_branch" "main_en" {
 
   display_name = "production"
 
-  # We only need one preview environment since it contains both english and french content
-  enable_pull_request_preview = true
+  enable_pull_request_preview = false
 }
 
 resource "aws_amplify_branch" "main_fr" {
@@ -118,8 +117,7 @@ resource "aws_amplify_branch" "main_fr" {
 
   display_name = "production"
 
-  # We only need one preview environment since it contains both english and french content
-  enable_pull_request_preview = true
+  enable_pull_request_preview = false
 }
 
 # Removing the domain association for eleventy apps
