@@ -8,6 +8,8 @@ module "api" {
   timeout                = 120
   enable_lambda_insights = true
 
+  reserved_concurrent_executions = 10
+
   policies = [
     data.aws_iam_policy_document.api_policies.json,
   ]
