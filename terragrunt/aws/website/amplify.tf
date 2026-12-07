@@ -273,9 +273,16 @@ resource "aws_amplify_domain_association" "astro_en" {
 
   wait_for_verification = false
 
+  enable_auto_sub_domain = true
+
   sub_domain {
     branch_name = aws_amplify_branch.main_astro.branch_name
     prefix      = local.astro_subdomain_prefix
+  }
+
+  # Amplify manages the pr-* subdomains created by auto subdomain creation
+  lifecycle {
+    ignore_changes = [sub_domain]
   }
 }
 
