@@ -97,9 +97,10 @@ resource "aws_cloudfront_distribution" "ca_cdn" {
   }
 
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate_validation.ca_cdn_certificate_validation.certificate_arn
-    minimum_protocol_version = "TLSv1.3_2025"
-    ssl_support_method       = "sni-only"
+    acm_certificate_arn            = aws_acm_certificate_validation.ca_cdn_certificate_validation.certificate_arn
+    cloudfront_default_certificate = false
+    minimum_protocol_version       = "TLSv1.3_2025"
+    ssl_support_method             = "sni-only"
   }
 
   tags = {
